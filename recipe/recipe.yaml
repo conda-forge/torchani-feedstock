@@ -3,7 +3,7 @@ schema_version: 1
 context:
   name: torchani
   version: "2.15.1"
-  build_number: 1
+  build_number: 2
   torch_proc_type: ${{ "cuda" if cuda_compiler_version != "None" else "cpu" }}
   torch_proc_type_with_cuda_version: ${{ "cuda" ~ cuda_compiler_version | replace(".", "") if cuda_compiler_version != "None" else "cpu" }}
 
