@@ -34,6 +34,10 @@ build:
     # Conda-forge's Windows PyTorch CUDA 12 builds target 12.8, while this
     # feedstock's compiler matrix targets 12.9. Build Windows CUDA 13 only.
     - win and match(cuda_compiler_version, "12.*")
+    # conda-forge's PyTorch 2.15.0 gives wrong results on osx-64, so osx-64
+    # stays on build 1 (PyTorch 2.14) until this is fixed:
+    # https://github.com/conda-forge/pytorch-cpu-feedstock/issues/569
+    - target_platform == "osx-64"
   string: ${{ torch_proc_type_with_cuda_version ~ "_py" ~ (python | version_to_buildstring) ~ "h" ~ hash ~ "_" ~ build_number }}
   script:
     - if: win and cuda_compiler_version != "None"
