@@ -3,7 +3,7 @@ schema_version: 1
 context:
   name: torchani
   version: "2.15.1"
-  build_number: 1
+  build_number: 2
   torch_proc_type: ${{ "cuda" if cuda_compiler_version != "None" else "cpu" }}
   torch_proc_type_with_cuda_version: ${{ "cuda" ~ cuda_compiler_version | replace(".", "") if cuda_compiler_version != "None" else "cpu" }}
 
@@ -20,9 +20,9 @@ source:
       # Keep pip check enabled while satisfying the tool dependency through
       # conda's executable ninja package instead of PyPI's Python metadata.
       - patches/0004-remove-ninja-python-metadata.patch
-      # Remove once a release allows PyTorch 2.14; 2.15.1 still caps it at <=2.13 in
+      # Remove once a release allows PyTorch 2.15; 2.15.1 still caps it at <=2.13 in
       # https://github.com/aiqm/torchani/blob/2.15.1/pyproject.toml#L22
-      - patches/0005-allow-pytorch-2.14.patch
+      - patches/0005-allow-pytorch-2.15.patch
       # ext-all-sms picks each GPU target by CUDA version: 2.15.1 fails on CUDA 13
       # and never builds sm_90 or sm_120. Remove once a release includes
       # https://github.com/aiqm/torchani/pull/719
@@ -34,6 +34,10 @@ build:
     # Conda-forge's Windows PyTorch CUDA 12 builds target 12.8, while this
     # feedstock's compiler matrix targets 12.9. Build Windows CUDA 13 only.
     - win and match(cuda_compiler_version, "12.*")
+    # conda-forge's PyTorch 2.15.0 gives wrong results on osx-64, so osx-64
+    # stays on build 1 (PyTorch 2.14) until this is fixed:
+    # https://github.com/conda-forge/pytorch-cpu-feedstock/issues/569
+    - target_platform == "osx-64"
   string: ${{ torch_proc_type_with_cuda_version ~ "_py" ~ (python | version_to_buildstring) ~ "h" ~ hash ~ "_" ~ build_number }}
   script:
     - if: win and cuda_compiler_version != "None"
