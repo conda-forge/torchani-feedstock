@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: torchani
-  version: "2.17.0"
+  version: "2.18.0"
   build_number: 0
   torch_proc_type: ${{ "cuda" if cuda_compiler_version != "None" else "cpu" }}
   torch_proc_type_with_cuda_version: ${{ "cuda" ~ cuda_compiler_version | replace(".", "") if cuda_compiler_version != "None" else "cpu" }}
@@ -15,7 +15,7 @@ source:
   # The PyPI sdist includes package data that setuptools omits when building
   # directly from GitHub's generated source archive.
   - url: https://pypi.org/packages/source/t/torchani/torchani-${{ version }}.tar.gz
-    sha256: 2bd21b2b1ba210efe21e92d07221cd5ccf172455eb17dae41922edbe877e0594
+    sha256: 1159f4c524b6961a7eb9f93b3cdca91253db522f1d0a09f63f3560b6469e20bd
     patches:
       # Keep pip check enabled while satisfying the tool dependency through
       # conda's executable ninja package instead of PyPI's Python metadata.
